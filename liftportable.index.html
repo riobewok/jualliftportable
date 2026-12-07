@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JualLiftPortable — Solusi Lift Portabel Industri & Rumah</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --navy: #0f172a;
+    --navy-2: #1e293b;
+    --gold: #f59e0b;
+    --gold-dark: #d97706;
+    --green: #16a34a;
+    --wa: #25d366;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #fff;
+    padding: 36px 20px;
+    text-align: center;
+  }
+  .badge-top {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  header h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  header p { margin: 0 auto; max-width: 640px; color: #cbd5e1; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  .selector-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    margin-bottom: 24px;
+  }
+  .selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  label { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    margin-top: 6px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .chip {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.aktif {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .katalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .kartu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .banner-unit {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #fff;
+    padding: 24px 18px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tag {
+    align-self: flex-start;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .isi {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .isi h3 { margin: 0; font-size: 18px; }
+  .spek { font-size: 13px; color: var(--muted); }
+  .harga { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+  .aksi { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .btn-pilih { background: var(--navy); color: #fff; flex: 1; }
+  .btn-wa-kecil { background: var(--wa); color: #fff; }
+
+  .keranjang {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 28px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  }
+  .keranjang h2 { margin: 0 0 12px; }
+  .baris {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .baris-judul { flex: 1; min-width: 180px; }
+  .qty-btn { padding: 4px 11px; background: #e2e8f0; color: var(--ink); }
+  .total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 14px;
+    padding-top: 10px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .btn-checkout {
+    background: var(--wa);
+    color: #fff;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge-top">Unit Ready & Konsultasi Teknis Langsung</div>
+  <h1>JualLiftPortable</h1>
+  <p>Solusi lift portabel untuk gudang, perawatan gedung, bongkar muat, dan akses rumah bertingkat. Pesan atau minta penawaran langsung via WhatsApp.</p>
+</header>
+
+<main>
+  <section class="selector-box">
+    <strong>Cari Rekomendasi Lift Sesuai Kebutuhan</strong>
+    <div class="selector-grid">
+      <label>
+        Minimal Kapasitas Beban (kg)
+        <input type="number" id="min-beban" value="0" min="0" step="50" oninput="renderKatalog()">
+      </label>
+      <label>
+        Minimal Tinggi Kerja / Angkat (m)
+        <input type="number" id="min-tinggi" value="0" min="0" step="0.5" oninput="renderKatalog()">
+      </label>
+      <label>
+        Cari Nama atau Tipe
+        <input type="text" id="cari-kata" placeholder="Contoh: scissor, rumah, mast..." oninput="renderKatalog()">
+      </label>
+    </div>
+  </section>
+
+  <div class="filter-bar" id="filter-kategori"></div>
+  <section class="katalog" id="daftar-produk"></section>
+
+  <section class="keranjang" id="bagian-keranjang">
+    <h2>Daftar Unit / Penawaran Terpilih</h2>
+    <div id="isi-keranjang"></div>
+    <div class="total-box">
+      <span>Estimasi Total</span>
+      <span id="total-harga">Rp0</span>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        Nama Lengkap / Perusahaan
+        <input type="text" id="nama" placeholder="Contoh: Budi Santoso / PT Maju Jaya">
+      </label>
+      <label>
+        Kota / Lokasi Pengiriman
+        <input type="text" id="kota" placeholder="Contoh: Surabaya / Lamongan / Jakarta">
+      </label>
+    </div>
+    <label style="margin-top: 12px;">
+      Catatan Kebutuhan / Spesifikasi Tambahan
+      <textarea id="catatan" rows="2" placeholder="Contoh: butuh pengiriman crane, tanya ketersediaan stok, atau jadwal survei..."></textarea>
+    </label>
+
+    <button class="btn-checkout" onclick="kirimWhatsApp()">Pesan & Konsultasi via WhatsApp (081803215590)</button>
+  </section>
+</main>
+
+<script>
+  const NOMOR_WA = "6281803215590";
+
+  const produk = [
+    {
+      id: 1,
+      nama: "Single Mast Aluminum Lift",
+      kategori: "Aerial Lift",
+      tag: "Populer Maintenance",
+      beban: 150,
+      tinggi: 8,
+      harga: 68000000,
+      spek: "Kapasitas 150 kg • Tinggi kerja hingga 8 m • Rangka aluminium ringan"
+    },
+    {
+      id: 2,
+      nama: "Double Mast Aerial Platform",
+      kategori: "Aerial Lift",
+      tag: "2 Operator",
+      beban: 200,
+      tinggi: 10,
+      harga: 95000000,
+      spek: "Kapasitas 200 kg • Tinggi kerja hingga 10 m • Stabilitas tinggi"
+    },
+    {
+      id: 3,
+      nama: "Mobile Hydraulic Scissor Lift",
+      kategori: "Scissor Lift",
+      tag: "Gudang & Pabrik",
+      beban: 500,
+      tinggi: 6,
+      harga: 74000000,
+      spek: "Kapasitas 500 kg • Tinggi angkat 6 m • Platform luas anti-selip"
+    },
+    {
+      id: 4,
+      nama: "Electric Scissor Lift Heavy Duty",
+      kategori: "Scissor Lift",
+      tag: "Beban Besar",
+      beban: 1000,
+      tinggi: 4,
+      harga: 112000000,
+      spek: "Kapasitas 1.000 kg (1 Ton) • Tinggi angkat 4 m • Silinder ganda"
+    },
+    {
+      id: 5,
+      nama: "Vertical Home & Mobility Lift",
+      kategori: "Rumah & Akses",
+      tag: "Ramah Keluarga",
+      beban: 250,
+      tinggi: 3.5,
+      harga: 88000000,
+      spek: "Kapasitas 250 kg • Tinggi lintas ±3,5 m • Operasi halus & tombol darurat"
+    },
+    {
+      id: 6,
+      nama: "Portable Dock Ramp Loader",
+      kategori: "Bongkar Muat",
+      tag: "Logistik",
+      beban: 800,
+      tinggi: 1.6,
+      harga: 56000000,
+      spek: "Kapasitas 800 kg • Tinggi 1,6 m • Praktis untuk loading barang"
+    }
+  ];
+
+  const kategoriList = ["Semua", "Aerial Lift", "Scissor Lift", "Rumah & Akses", "Bongkar Muat"];
+  let kategoriAktif = "Semua";
+  const keranjang = {};
+
+  const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+
+  function renderKategori() {
+    document.getElementById("filter-kategori").innerHTML = kategoriList.map((kat) => `
+      <button class="chip ${kat === kategoriAktif ? "aktif" : ""}" onclick="pilihKategori('${kat}')">${kat}</button>
+    `).join("");
+  }
+
+  function pilihKategori(kat) {
+    kategoriAktif = kat;
+    renderKategori();
+    renderKatalog();
+  }
+
+  function renderKatalog() {
+    const minBeban = parseFloat(document.getElementById("min-beban").value) || 0;
+    const minTinggi = parseFloat(document.getElementById("min-tinggi").value) || 0;
+    const kata = document.getElementById("cari-kata").value.trim().toLowerCase();
+
+    const hasil = produk.filter((p) => {
+      const cocokKat = kategoriAktif === "Semua" || p.kategori === kategoriAktif;
+      const cocokBeban = p.beban >= minBeban;
+      const cocokTinggi = p.tinggi >= minTinggi;
+      const cocokKata = !kata || p.nama.toLowerCase().includes(kata) || p.spek.toLowerCase().includes(kata);
+      return cocokKat && cocokBeban && cocokTinggi && cocokKata;
+    });
+
+    const wadah = document.getElementById("daftar-produk");
+    if (hasil.length === 0) {
+      wadah.innerHTML = `<p>Tidak ada unit yang cocok dengan filter tersebut. Coba turunkan batas beban/tinggi atau pilih kategori Semua.</p>`;
+      return;
+    }
+
+    wadah.innerHTML = hasil.map((p) => `
+      <article class="kartu">
+        <div class="banner-unit">
+          <span class="tag">${p.tag}</span>
+          <div>
+            <div style="font-size:12px;opacity:.8;">${p.kategori}</div>
+            <div style="font-size:15px;font-weight:700;">Maks. ${p.beban} kg • Tinggi ${p.tinggi} m</div>
+          </div>
+        </div>
+        <div class="isi">
+          <h3>${p.nama}</h3>
+          <div class="spek">${p.spek}</div>
+          <div class="harga">${rupiah(p.harga)}</div>
+          <div class="aksi">
+            <button class="btn-pilih" onclick="ubahQty(${p.id}, 1)">+ Pilih Unit</button>
+            <button class="btn-wa-kecil" onclick="tanyaProduk(${p.id})">Tanya WA</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function ubahQty(id, delta) {
+    keranjang[id] = (keranjang[id] || 0) + delta;
+    if (keranjang[id] <= 0) delete keranjang[id];
+    renderKeranjang();
+  }
+
+  function renderKeranjang() {
+    const ids = Object.keys(keranjang);
+    let total = 0;
+    let html = "";
+
+    ids.forEach((idStr) => {
+      const id = Number(idStr);
+      const item = produk.find((p) => p.id === id);
+      const qty = keranjang[id];
+      if (!item || !qty) return;
+      const subtotal = item.harga * qty;
+      total += subtotal;
+      html += `
+        <div class="baris">
+          <div class="baris-judul">
+            <strong>${item.nama}</strong><br>
+            <span style="font-size:13px;color:#475569;">${rupiah(item.harga)} / unit</span>
+          </div>
+          <button class="qty-btn" onclick="ubahQty(${id}, -1)">-</button>
+          <strong>${qty}</strong>
+          <button class="qty-btn" onclick="ubahQty(${id}, 1)">+</button>
+          <strong>${rupiah(subtotal)}</strong>
+        </div>
+      `;
+    });
+
+    document.getElementById("isi-keranjang").innerHTML = html || `<p style="color:#475569;">Belum ada unit dipilih. Klik "+ Pilih Unit" pada katalog di atas.</p>`;
+    document.getElementById("total-harga").textContent = rupiah(total);
+  }
+
+  function bukaWA(pesan) {
+    const url = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(pesan);
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  function tanyaProduk(id) {
+    const item = produk.find((p) => p.id === id);
+    if (!item) return;
+    const teks = `Halo JualLiftPortable, saya ingin tanya spesifikasi, stok, dan penawaran untuk:\n- Unit: ${item.nama}\n- Estimasi Harga: ${rupiah(item.harga)}\n- Spek: ${item.spek}`;
+    bukaWA(teks);
+  }
+
+  function kirimWhatsApp() {
+    const ids = Object.keys(keranjang);
+    const nama = document.getElementById("nama").value.trim();
+    const kota = document.getElementById("kota").value.trim();
+    const catatan = document.getElementById("catatan").value.trim();
+
+    if (ids.length === 0) {
+      alert("Pilih minimal 1 unit lift terlebih dahulu.");
+      return;
+    }
+
+    let total = 0;
+    let daftar = "";
+    ids.forEach((idStr, idx) => {
+      const id = Number(idStr);
+      const item = produk.find((p) => p.id === id);
+      const qty = keranjang[id];
+      if (!item || !qty) return;
+      const subtotal = item.harga * qty;
+      total += subtotal;
+      daftar += `${idx + 1}. ${item.nama} (${qty} unit) = ${rupiah(subtotal)}\n`;
+    });
+
+    const teks =
+      `Halo JualLiftPortable, saya ingin pesan / minta penawaran:\n\n` +
+      `${daftar}` +
+      `\nEstimasi Total: ${rupiah(total)}\n` +
+      `Nama/Perusahaan: ${nama || "-"}\n` +
+      `Lokasi Kirim: ${kota || "-"}\n` +
+      `Catatan: ${catatan || "-"}`;
+
+    bukaWA(teks);
+  }
+
+  renderKategori();
+  renderKatalog();
+  renderKeranjang();
+</script>
+</body>
+</html>
